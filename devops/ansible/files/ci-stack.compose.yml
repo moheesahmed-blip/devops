@@ -11,7 +11,7 @@ services:
       SONAR_HOST_URL: ${SONAR_HOST_URL:-http://localhost:9000}
       DOCKER_PUSH: ${DOCKER_PUSH:-true}
       K8S_DEPLOY: ${K8S_DEPLOY:-true}
-      GHCR_OWNER: ${GHCR_OWNER:-leekonjk}
+      GHCR_OWNER: ${GHCR_OWNER:-moheesahmed-blip}
       GHCR_REPO: ${GHCR_REPO:-devops-blog-website}
       JAVA_OPTS: "-Xmx768m"
     ports:

@@ -15,7 +15,7 @@ pipeline {
   environment {
     COMPOSE_PROJECT_NAME = "devforge-test-${BUILD_NUMBER}"
     REGISTRY             = 'ghcr.io'
-    GHCR_OWNER           = "${env.GHCR_OWNER ?: 'leekonjk'}"
+    GHCR_OWNER           = "${env.GHCR_OWNER ?: 'moheesahmed-blip'}"
     GHCR_REPO            = "${env.GHCR_REPO ?: 'devops-blog-website'}"
     IMAGE_REPO           = "${env.REGISTRY}/${env.GHCR_OWNER}/${env.GHCR_REPO}"
   }

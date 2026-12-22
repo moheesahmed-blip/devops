@@ -42,7 +42,7 @@ spec:
           volumeMounts:
             - name: tmp
               mountPath: /tmp
-          image: ghcr.io/leekonjk/devops-blog-website-backend:latest
+          image: ghcr.io/moheesahmed-blip/devops-blog-website-backend:latest
           ports:
             - containerPort: 4322
               name: http

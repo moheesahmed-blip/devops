@@ -18,7 +18,7 @@ spec:
       automountServiceAccountToken: false   # PostgreSQL never calls the Kubernetes API
       containers:
         - name: postgres
-          image: ghcr.io/leekonjk/devops-blog-website-database:latest
+          image: ghcr.io/moheesahmed-blip/devops-blog-website-database:latest
           ports:
             - containerPort: 5432
               name: postgres

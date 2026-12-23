@@ -1,5 +1,5 @@
 // Builds Mohees-DevOps-Report.docx. Edit STUDENT below, then run: node build-report.cjs
-// Figures named m*.png are from Mohees's own deployment (./screenshots); fig*.png are the two shared diagrams.
+// Figures named m*.png are from Mohees's own deployment (./screenshots); fig*.png is the shared pipeline diagram.
 const fs = require('fs');
 const path = require('path');
 const REPORT = path.join(__dirname, '..', 'devops', 'report');
@@ -80,14 +80,13 @@ const body = [
 
   H1('1. About this report'),
   P('This is my individual report on a **shared project**. With the instructor\'s permission, I use the same project and settings as a classmate, and this report is my own. The application, the pipeline and the Terraform and Ansible code come from the shared project, and its Git history is kept, so the earlier commits are not mine.'),
-  P('For this report I had the whole platform **deployed a second time**, with the help of an AI assistant, on 22 and 23 December 2026: four new servers, a separate GitHub repository, a separate image registry and a separate Jenkins and SonarQube. My servers run in a shared AWS account. The results and screenshots are from this second deployment unless the text says "earlier in the shared project". The two diagrams (Figures 2 and 5) come from the shared project and apply to both. Terminal figures show the real output of the commands, saved as text and drawn as images.'),
+  P('For this report I had the whole platform **deployed a second time**, with the help of an AI assistant, on 22 and 23 December 2026: four new servers, a separate GitHub repository, a separate image registry and a separate Jenkins and SonarQube. My servers run in a shared AWS account. The results and screenshots are from this second deployment unless the text says "earlier in the shared project". The pipeline diagram (Figure 4) comes from the shared project and applies to both. Terminal figures show the real output of the commands, saved as text and drawn as images.'),
   ...table(null, [['**My contribution**', STUDENT.contribution], ['**Use of AI**', 'As the instructor allowed, I used an AI assistant to run the commands for the second deployment and its tests, to capture the screenshots and to draft this report.']], [2400, 6626]),
   P('Instead of describing the tools one at a time, I follow a single change on its journey: from a commit, through the pipeline, into the cluster, and on to the graphs that show how it behaves.'),
 
   H1('2. The system in one page'),
   P('DevForge Notes is a technical blog with three tiers: an Astro frontend that renders pages on the server, a Node.js API, and a PostgreSQL 16 database. The application is ordinary on purpose. The part that interests me is everything around it that lets a change go live safely.'),
   ...fig('m21-live-website.png', 'The website running on my cluster at 3.239.187.137. The articles are the shared project\'s sample content.', 300),
-  ...fig('fig02-architecture.png', 'The platform. The numbers follow a change from git push (1) to deployment (4), visitors (5) and monitoring (6).', 400),
   ...table(['Server', 'Job', 'If it stops'], [
     ['1. CI and security', 'Jenkins, SonarQube, Trivy, Selenium', 'No new releases, but the website keeps running'],
     ['2. K3s master', 'Cluster control plane, NGINX Ingress, app pods', 'The site goes offline: this is the single point of failure'],
@@ -123,7 +122,7 @@ const body = [
   ...fig('m13-tests.png', 'Test results in build #3: 119 of 119 backend tests passed, and so did the HTTP and browser checks.'),
   H2('4.2 One image, one commit'),
   P('Every image is tagged with the first seven characters of its Git commit. The images are built once per run, scanned, pushed and then deployed under that tag. The browser test uses its own temporary copy, built from the same commit. So any running frontend or backend pod can be traced to its source code, and going back means asking for an older tag.'),
-  P('The database is the exception in my deployment: its pod runs the tag `latest`, because the deploy step replaces the tag only for the frontend and backend. Figure 8 shows this, and Section 8 lists it as a gap.'),
+  P('The database is the exception in my deployment: its pod runs the tag `latest`, because the deploy step replaces the tag only for the frontend and backend. Figure 7 shows this, and Section 8 lists it as a gap.'),
   ...fig('m12-image-tags.png', 'The three images in my registry, and the image each pod is running. The tag 8b89252 is the commit.'),
   H2('4.3 Two failed builds before a good one'),
   P('My builds #1 and #2 passed every test and then failed while pushing images: the registry answered "denied". My token was the obvious suspect, but the login had succeeded and the image layers had uploaded. The logs showed a pattern. In build #1 the brand-new database package was refused; in build #2 that same package was accepted and the brand-new backend package was refused; in build #3 everything was accepted. Nothing was changed between the builds.'),

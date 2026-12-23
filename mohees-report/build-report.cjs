@@ -9,7 +9,7 @@ const {
 } = require(path.join(REPORT, 'node_modules', 'docx'));
 
 const STUDENT = {
-  name: 'Mohees Ahmeed',
+  name: 'Mohees Ahmed',
   reg: 'SP23-BSE-060',
   // One or two true sentences about what you personally did on the project.
   contribution: 'I set up the separate GitHub account and repository, the Jenkins administrator account, the SonarQube token and the registry credentials for the second deployment, and I directed the deployment, the builds and the tests with the help of an AI assistant.',
@@ -68,7 +68,6 @@ const cover = [
     ['**Registration number**', STUDENT.reg],
     ['**Course**', 'DevOps for Cloud Computing (CSC418)'],
     ['**Instructor**', 'Muhammad Ibrahim'],
-    ['**Shared project with**', 'Mustafa Riaz (SP23-BSE-035)'],
     ['**Project repository**', 'github.com/moheesahmed-blip/devops (based on leekonjk/devops-blog-website)'],
     ['**Live site**', 'http://3.239.187.137'],
     ['**Date**', 'December 2026'],
@@ -80,8 +79,8 @@ const body = [
   new TableOfContents('Contents', { hyperlink: true, headingStyleRange: '1-2' }),
 
   H1('1. About this report'),
-  P('This is my individual report on a **shared project**. With the instructor\'s permission, Mustafa Riaz and I use the same project and settings, and each of us writes our own report. The application, the pipeline and the Terraform and Ansible code come from the shared project, and its Git history is kept, so earlier commits show Mustafa\'s name.'),
-  P('For this report I had the whole platform **deployed a second time**, with the help of an AI assistant, on 22 and 23 December 2026: four new servers, a separate GitHub repository, a separate image registry and a separate Jenkins and SonarQube. My servers run in Mustafa\'s AWS account. The results and screenshots are from this second deployment unless the text says "earlier in the shared project". The two diagrams (Figures 2 and 5) come from the shared project and apply to both. Terminal figures show the real output of the commands, saved as text and drawn as images.'),
+  P('This is my individual report on a **shared project**. With the instructor\'s permission, I use the same project and settings as a classmate, and this report is my own. The application, the pipeline and the Terraform and Ansible code come from the shared project, and its Git history is kept, so the earlier commits are not mine.'),
+  P('For this report I had the whole platform **deployed a second time**, with the help of an AI assistant, on 22 and 23 December 2026: four new servers, a separate GitHub repository, a separate image registry and a separate Jenkins and SonarQube. My servers run in a shared AWS account. The results and screenshots are from this second deployment unless the text says "earlier in the shared project". The two diagrams (Figures 2 and 5) come from the shared project and apply to both. Terminal figures show the real output of the commands, saved as text and drawn as images.'),
   ...table(null, [['**My contribution**', STUDENT.contribution], ['**Use of AI**', 'As the instructor allowed, I used an AI assistant to run the commands for the second deployment and its tests, to capture the screenshots and to draft this report.']], [2400, 6626]),
   P('Instead of describing the tools one at a time, I follow a single change on its journey: from a commit, through the pipeline, into the cluster, and on to the graphs that show how it behaves.'),
 

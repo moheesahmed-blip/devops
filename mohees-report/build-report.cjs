@@ -68,7 +68,7 @@ const cover = [
     ['**Registration number**', STUDENT.reg],
     ['**Course**', 'DevOps for Cloud Computing (CSC418)'],
     ['**Instructor**', 'Muhammad Ibrahim'],
-    ['**Project repository**', 'github.com/moheesahmed-blip/devops (based on leekonjk/devops-blog-website)'],
+    ['**Project repository**', 'github.com/moheesahmed-blip/devops'],
     ['**Live site**', 'http://3.239.187.137'],
     ['**Date**', 'December 2026'],
   ], [2800, 6226]),
